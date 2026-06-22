@@ -11,6 +11,12 @@ class GreetTest(unittest.TestCase):
     def test_strips_whitespace(self):
         self.assertEqual(greet("  Ada  "), "Hello, Ada!")
 
+    def test_empty_string_falls_back(self):
+        self.assertEqual(greet(""), "Hello, there!")
+
+    def test_whitespace_only_falls_back(self):
+        self.assertEqual(greet("   "), "Hello, there!")
+
 
 if __name__ == "__main__":
     unittest.main()
